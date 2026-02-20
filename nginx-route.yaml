@@ -1,0 +1,18 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: nginx
+  namespace: traefik
+spec:
+  parentRefs:
+    - name: traefik-gateway   # Traefik Gateway automatically created
+  hostnames:
+    - "nginx.docker.localhost"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: nginx
+          port: 80
